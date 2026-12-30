@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>創利方案報價簿</title>
+<meta name="claude:search" content="可編輯的方案報價工具：修改產品型號與成本，各套軟硬體方案的成本與參考報價自動重算。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b2140;--mute:#646b85;--line:#d9dce8;--edit:#1f3fd0;--hot:#d9481e;--warn:#fff0c2;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12152a;--card:#1b2038;--ink:#eceefa;--mute:#a3a9c4;--line:#343a5a;--edit:#9db0ff;--hot:#ff8a5c;--warn:#54461a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12152a;--card:#1b2038;--ink:#eceefa;--mute:#a3a9c4;--line:#343a5a;--edit:#9db0ff;--hot:#ff8a5c;--warn:#54461a;color-scheme:dark}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC",sans-serif}
+main{max-width:1000px;margin:auto}h1{margin:0;font-size:26px}p{color:var(--mute);margin:4px 0 14px}
+input,select,button{font:inherit;color:var(--edit);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 6px;max-width:100%;box-sizing:border-box}
+button{cursor:pointer;color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+details{background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+summary{cursor:pointer;padding:10px 12px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+summary b:first-child{color:var(--hot)}summary span{margin-left:auto;font-variant-numeric:tabular-nums}
+.in{padding:0 12px 12px}.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:5px;text-align:left}.num{width:90px;text-align:right}.miss{background:var(--warn)}
+</style></head><body><main><h1>創利方案報價簿</h1><p>藍字可直接修改，方案成本與報價會自動重算。<span id="st" role="status"></span></p>
+<div id="lock" style="margin-bottom:10px"><button id="lb">編輯</button> <span id="pwbox" hidden><input id="pw" type="password" inputmode="numeric" autocomplete="off" aria-label="編輯密碼" placeholder="輸入密碼"> <button id="ok">解鎖</button></span> <span id="pm" role="status"></span></div><nav id="nav"></nav><div id="view"></div></main><script>
+const D={"products": {"p1": {"brand": "AOC", "model": "SPX552/02（55吋）", "cost": 18800, "note": "安卓12，創利專案機，內建創利 CMS；500 nits"}, "p2": {"brand": "Philips", "model": "55BDL3650Q/96", "cost": 18500, "note": "安卓10，需外接 Wi-Fi 網卡；18/7；400 nits；未變更；價格表標示此型號「退市」"}, "p3": {"brand": "LG", "model": "55UH5Q", "cost": 25000, "note": "webOS 8.0；500 nits"}, "p4": {"brand": "ADP", "model": "IMPRESS CMS 授權", "cost": null, "note": ""}, "p5": {"brand": "創利", "model": "安裝與教育訓練", "cost": null, "note": ""}, "p6": {"brand": "Philips", "model": "55BDL3117P/97（55吋）", "cost": 29000, "note": "700 nits；24/7；4G 插槽、OPS 擴充"}, "p7": {"brand": "Avocor", "model": "AVB-5510（55吋）", "cost": 23000, "note": "700 nits；安卓14；2026/08 起供貨；未變更：新價格「詢問中」，暫沿用 23,000"}, "p8": {"brand": "創利", "model": "安裝與維運", "cost": null, "note": ""}, "p9": {"brand": "Philips", "model": "55BDL4650D/97（55吋）", "cost": 22500, "note": "安卓11；24/7；內建 Wi-Fi、Daisy Chain、OPS；未變更；價格表標示此型號「退市」（本列為 S03 主選）"}, "p10": {"brand": "Philips", "model": "55BDL5050D（55吋）", "cost": 21000, "note": "10/30 申請測試；成本待原廠報價；已補價：空白 → 21,000（價格表預估成本）；M 欄「成本待原廠報價」請確認"}, "p11": {"brand": "ADLINK", "model": "EMP-100 系列", "cost": 26280, "note": "一對二；non-OS 版減 1,460 元"}, "p12": {"brand": "東荃", "model": "MB546", "cost": 6000, "note": "RK3568／4GB／16GB eMMC"}, "p13": {"brand": "ADLINK", "model": "MXA-312M", "cost": null, "note": "成本待原廠報價"}, "p14": {"brand": "晶麗", "model": "JL-SEV-11", "cost": 3500, "note": ""}, "p15": {"brand": "ADLINK", "model": "EMP-520 系列", "cost": 42500, "note": "一對四；Intel Core Ultra 5"}, "p16": {"brand": "iBase", "model": "SI-324-16M", "cost": 30500, "note": "2018 年平台；交期 2 個月"}, "p17": {"brand": "LG", "model": "55VL5PJ-A 拼接螢幕", "cost": 36000, "note": "2×2 電視牆（示範配置）；由工控機播放"}, "p18": {"brand": "鎂燦／禾創", "model": "LED 顯示屏（客製）", "cost": null, "note": "依現場尺寸個案報價"}, "p19": {"brand": "創利／EPC", "model": "施工安裝與維運", "cost": null, "note": ""}, "p20": {"brand": "ADP", "model": "AecoPost 31.5", "cost": 16608, "note": "儲存 16GB；參考市價 27,664；已更新：20,800 → 16,608（新價格202612）"}, "p21": {"brand": "ADP", "model": "AecoPost 13.3", "cost": 6400, "note": "儲存 16GB；參考市價 10,640；已更新：8,000 → 6,400（新價格202612）"}, "p22": {"brand": "Philips", "model": "32BDL5150I Tableaux", "cost": 29000, "note": "安卓11；可 USB"}, "p23": {"brand": "瑞米 Raymii", "model": "落地架 LMC-3-V2", "cost": 3994, "note": ""}, "p24": {"brand": "ADP", "model": "AecoPOST 管理平台", "cost": null, "note": "平台與授權方式待確認"}, "p25": {"brand": "雲創", "model": "M2COMM DUO Gateway", "cost": 11000, "note": "每店 1 台（示範配置）；未變更：採原廠出貨價 11,000（ADP 出貨價為 13,120）"}, "p26": {"brand": "雲創", "model": "AURA Label 2.2 AR-22Y", "cost": 145, "note": "每店 500 張（示範配置）；未變更：採原廠出貨價 145（ADP 出貨價為 172.8）"}, "p27": {"brand": "雲創", "model": "AURA Label 2.7／4.2 AR-27Y／AR-42Y", "cost": 162, "note": "4.2 吋單價 450；未變更：採原廠出貨價 162（ADP 出貨價為 192.96）"}, "p28": {"brand": "—", "model": "ESL 管理平台", "cost": null, "note": ""}, "p29": {"brand": "創利", "model": "AI Camera＋受眾分析（RMN 加值包）", "cost": null, "note": "ESL 升級為 RMN 的入口"}, "p30": {"brand": "Avocor", "model": "AVT-V8610（86吋）", "cost": 52000, "note": "安卓14；8G/128G；AUO 面板；EDLA"}, "p31": {"brand": "LG", "model": "86TR3DQ-B（86吋）", "cost": 46000, "note": "精技報價 55,000，商惠較低"}, "p32": {"brand": "富動", "model": "V6-GM86E10AZD（86吋）", "cost": 52381, "note": "安卓16；16G/256G；資安需求首選"}, "p33": {"brand": "禾麟數碼", "model": "A10 Lite 無線投影", "cost": 17770, "note": "1RX+2TX；臺灣品牌、臺灣製"}, "p34": {"brand": "捷創數位", "model": "QuattroPod Mini 無線投影", "cost": 9000, "note": "2026Q4 新款接替"}, "p35": {"brand": "創利", "model": "SMR／XpacePlus 會議室管理", "cost": null, "note": ""}}, "sols": {"S01": {"code": "S01", "name": "門市數位看板｜標準版", "scene": "連鎖零售、餐飲門市；55吋 500 nits、18/7", "items": [{"p": "p1", "level": "硬體", "role": "主選", "qty": 1}, {"p": "p2", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p3", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p4", "level": "軟體", "role": "主選", "qty": 1}, {"p": "p5", "level": "服務", "role": "主選", "qty": 1}]}, "S02": {"code": "S02", "name": "櫥窗高亮看板", "scene": "臨窗、日照場域；700 nits、24/7", "items": [{"p": "p6", "level": "硬體", "role": "主選", "qty": 1}, {"p": "p7", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p4", "level": "軟體", "role": "主選", "qty": 1}, {"p": "p8", "level": "服務", "role": "主選", "qty": 1}]}, "S03": {"code": "S03", "name": "資安版看板｜非陸製", "scene": "金融、科技廠、公部門出貨（經銷／SI）", "items": [{"p": "p9", "level": "硬體", "role": "主選", "qty": 1}, {"p": "p10", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p11", "level": "播放", "role": "備選", "qty": 1}, {"p": "p4", "level": "軟體", "role": "主選", "qty": 1}, {"p": "p8", "level": "服務", "role": "主選", "qty": 1}]}, "S04": {"code": "S04", "name": "既有螢幕升級｜外接播放器", "scene": "客戶既有螢幕、Tizen／webOS 等不適配機種", "items": [{"p": "p12", "level": "播放", "role": "主選", "qty": 1}, {"p": "p13", "level": "播放", "role": "備選", "qty": 1}, {"p": "p14", "level": "播放", "role": "備選", "qty": 1}, {"p": "p4", "level": "軟體", "role": "主選", "qty": 1}]}, "S05": {"code": "S05", "name": "多螢幕與大型牆面", "scene": "旗艦店、大廳；拼接牆、LED", "items": [{"p": "p15", "level": "播放", "role": "主選", "qty": 1}, {"p": "p16", "level": "播放", "role": "備選", "qty": 1}, {"p": "p17", "level": "硬體", "role": "主選", "qty": 4}, {"p": "p18", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p4", "level": "軟體", "role": "主選", "qty": 1}, {"p": "p19", "level": "服務", "role": "主選", "qty": 1}]}, "S06": {"code": "S06", "name": "電子紙公告看板", "scene": "低耗電、免佈線：公告、指標、菜單", "items": [{"p": "p20", "level": "硬體", "role": "主選", "qty": 1}, {"p": "p21", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p22", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p23", "level": "配件", "role": "主選", "qty": 1}, {"p": "p24", "level": "軟體", "role": "主選", "qty": 1}]}, "S07": {"code": "S07", "name": "ESL 電子貨架標籤→RMN 入口", "scene": "量販、藥妝、便利商店", "items": [{"p": "p25", "level": "硬體", "role": "主選", "qty": 1}, {"p": "p26", "level": "硬體", "role": "主選", "qty": 500}, {"p": "p27", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p28", "level": "軟體", "role": "主選", "qty": 1}, {"p": "p29", "level": "軟體", "role": "加值", "qty": 1}]}, "S08": {"code": "S08", "name": "會議室互動觸屏", "scene": "企業會議室、教育訓練室；86吋 IFPD", "items": [{"p": "p30", "level": "硬體", "role": "主選", "qty": 1}, {"p": "p31", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p32", "level": "硬體", "role": "備選", "qty": 1}, {"p": "p33", "level": "配件", "role": "備選", "qty": 1}, {"p": "p34", "level": "配件", "role": "備選", "qty": 1}, {"p": "p35", "level": "軟體", "role": "主選", "qty": 1}]}}};const copy=o=>JSON.parse(JSON.stringify(o));
+let P=copy(D.products),S=copy(D.sols),M={margin:.3},edit=false,own=!window.claude,busy=false,armed='',base=null,cloud={products:{},sols:{},meta:{}},tab='s',db=null,open={},dirty=new Set();
+const LS='chuangli-v1',$=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=n=>n.toLocaleString('zh-TW');
+const say=t=>$('st').textContent=' '+t;
+const stores={products:()=>P,sols:()=>S};
+const local=()=>{try{const s=JSON.parse(localStorage.getItem(LS));if(s){Object.assign(P,s.P);Object.assign(S,s.S);M=s.M}base=JSON.parse(localStorage.getItem(LS+'-base'))}catch(e){}};
+if(!window.claude)local();
+function save(col,id){
+ if(!edit)return;
+ if(!db){try{localStorage.setItem(LS,JSON.stringify({P,S,M}))}catch(e){}
+ say('目前只存在這台裝置的瀏覽器');return}
+ const v=col=='meta'?M:stores[col]()[id];
+ db.doc(col+'/'+id).set(JSON.parse(JSON.stringify(v))).then(()=>say('已儲存'),()=>say('雲端儲存失敗，請稍後再改一次'));
+}
+const inp=(k,v,cls='',type='text',w='')=>`<input data-k="${k}" class="${cls}" type="${type}" value="${esc(v)}" aria-label="${k.split('|').pop()}" ${w?`style="width:${w}"`:''}>`;
+const sel=(k,v,list)=>`<select data-k="${k}">${list.map(([a,b])=>`<option value="${esc(a)}" ${a==v?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+function calc(s){let c=0,miss=0;for(const it of s.items){if(it.role!='主選')continue;const x=P[it.p]?.cost;if(x==null)miss++;else c+=x*it.qty}
+ return{c,q:Math.round(c/(1-M.margin)/10)*10,miss}}
+function render(){
+ const k=document.activeElement?.dataset?.k;
+ $('nav').innerHTML=`<button data-a="tab|s" aria-pressed="${tab=='s'}">方案</button><button data-a="tab|p" aria-pressed="${tab=='p'}">產品與價格</button><label>毛利率 % ${inp('m',+(M.margin*100).toFixed(1),'num','number')}</label>`+(edit?`<button data-a="keep">${armed=='keep'?'再按一次：覆蓋基準版':'存成基準版'}</button>${base?`<button data-a="back">${armed=='back'?'再按一次：還原基準版':'還原基準版（'+esc(base.at)+'）'}</button>`:''}<button data-a="reset">${armed=='reset'?'再按一次：清除所有修改':'恢復初始設定'}</button>`:'<em>唯讀（已鎖定）</em>');
+ const prods=Object.entries(P).filter(e=>!e[1].del),live=Object.entries(S).filter(e=>!e[1].del);
+ if(tab=='p'){$('view').innerHTML=`<button data-a="addp">新增產品</button><div class="sc"><table><tr><th>品牌<th>型號／項目<th>單位成本（未稅）<th>備註<th>使用方案<th></tr>${prods.map(([id,p])=>{const u=live.filter(([,s])=>s.items.some(i=>i.p==id)).map(e=>e[1].code);
+  return`<tr><td>${inp(`p|${id}|brand`,p.brand,'','text','110px')}<td>${inp(`p|${id}|model`,p.model,'','text','260px')}<td>${inp(`p|${id}|cost`,p.cost,p.cost==null?'num miss':'num','number')}<td>${inp(`p|${id}|note`,p.note,'','text','260px')}<td>${esc(u.join('、'))}<td>${u.length?'':`<button data-a="delp|${id}">刪除</button>`}`}).join('')}</table></div>`}
+ else{$('view').innerHTML=live.map(([id,s])=>{const r=calc(s);return`<details data-id="${id}" ${open[id]?'open':''}><summary><b>${esc(s.code)}</b><b>${esc(s.name)}</b><span>成本 ${fmt(r.c)}　報價 <b>${fmt(r.q)}</b>${r.miss?`　<em class="miss">${r.miss} 項未填價</em>`:''}</span></summary><div class="in">
+  <p>代號 ${inp(`s|${id}|code`,s.code,'','text','70px')} 名稱 ${inp(`s|${id}|name`,s.name,'','text','260px')} 場域 ${inp(`s|${id}|scene`,s.scene,'','text','300px')}</p>
+  <div class="sc"><table><tr><th>層級<th>角色<th>產品<th>數量<th>單位成本<th>小計<th></tr>${s.items.map((it,n)=>{const c=P[it.p]?.cost,b=`i|${id}|${n}|`;
+  return`<tr><td>${sel(b+'level',it.level,['硬體','播放','軟體','服務','配件'].map(x=>[x,x]))}<td>${sel(b+'role',it.role,['主選','備選','加值'].map(x=>[x,x]))}<td>${sel(b+'p',it.p,prods.map(([i,p])=>[i,p.brand+' '+p.model]))}<td>${inp(b+'qty',it.qty,'num','number')}<td class="${c==null?'miss':''}">${c==null?'未填':fmt(c)}<td>${it.role=='主選'&&c!=null?fmt(c*it.qty):'—'}<td><button data-a="deli|${id}|${n}">移除</button>`}).join('')}</table></div>
+  <p><button data-a="addi|${id}">新增品項</button></p></div></details>`}).join('')+'<button data-a="adds">新增方案</button>'}
+ document.querySelectorAll('input,select,#view button,#nav [data-a=keep],#nav [data-a=back],#nav [data-a=reset]').forEach(el=>{el.disabled=!edit||busy;if(!edit&&el.closest('#view')&&el.tagName=='BUTTON')el.hidden=true});
+ if(k)document.querySelector(`[data-k="${k}"]`)?.focus();
+}
+document.addEventListener('toggle',e=>{if(e.target.dataset.id)open[e.target.dataset.id]=e.target.open},true);
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!edit||busy)return;let v=e.target.value;const [t,id,a,f]=k.split('|');
+ const num=()=>v===''?null:Math.max(0,+v);
+ if(t=='m'){M.margin=Math.min(99,num()??30)/100;save('meta','settings')}
+ else if(t=='p'){P[id][a]=a=='cost'?num():v;save('products',id)}
+ else if(t=='s'){S[id][a]=v;save('sols',id)}
+ else{S[id].items[a][f]=f=='qty'?num()??0:v;save('sols',id)}
+ setTimeout(render)});
+document.addEventListener('click',e=>{const a=e.target.dataset?.a;if(!a)return;const[t,id,n]=a.split('|'),nid='n'+Date.now();
+ if(t!='tab'&&(!edit||busy))return;
+ if(['keep','back','reset'].includes(t)){if(armed!=t&&!(t=='keep'&&!base)){armed=t;render();return}armed='';manage(t);return}
+ armed='';
+ if(t=='tab')tab=id;
+ if(t=='addp'){P={[nid]:{brand:'新品牌',model:'新型號',cost:null,note:''},...P};save('products',nid)}
+ if(t=='delp'){P[id].del=true;save('products',id)}
+ if(t=='adds'){S[nid]={code:'S'+String(Object.values(S).filter(s=>!s.del).length+1).padStart(2,'0'),name:'新方案',scene:'',items:[]};open[nid]=true;save('sols',nid)}
+ if(t=='addi'){const p=Object.keys(P).find(i=>!P[i].del);S[id].items.push({p,level:'硬體',role:'備選',qty:1});save('sols',id)}
+ if(t=='deli'){S[id].items.splice(n,1);save('sols',id)}
+ render()});
+async function manage(t){
+ busy=true;say('處理中…');render();
+ try{
+  if(t=='keep'){const b=copy({P,S,M,at:new Date().toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})});
+   if(db)await db.doc('baseline/current').set(b);else localStorage.setItem(LS+'-base',JSON.stringify(b));
+   base=b;say('已存成基準版')}
+  else{const goal=t=='back'?copy(base):{P:copy(D.products),S:copy(D.sols),M:{margin:.3}};
+   if(db){const want={products:t=='back'?goal.P:{},sols:t=='back'?goal.S:{},meta:t=='back'?{settings:goal.M}:{}};
+    for(const col in want){const q=await db.collection(col).get();
+     for(const d of q.docs)if(!want[col][d.id])await db.doc(col+'/'+d.id).delete();
+     for(const i in want[col])await db.doc(col+'/'+i).set(copy(want[col][i]))}}
+   P=goal.P;S=goal.S;M=goal.M;
+   if(t=='reset')localStorage.removeItem(LS);else if(!db)localStorage.setItem(LS,JSON.stringify({P,S,M}));
+   say(t=='back'?'已還原基準版':'已恢復初始設定')}
+ }catch(e){say('操作沒有完成，請再試一次')}
+ busy=false;render();
+}
+function sync(){if(busy)return;P={...copy(D.products),...copy(cloud.products)};S={...copy(D.sols),...copy(cloud.sols)};M=copy(cloud.meta.settings||{margin:.3});
+ if(!document.activeElement?.dataset?.k)render()}
+const lockUI=()=>{$('lb').textContent=edit?'鎖定':'編輯';$('pwbox').hidden=true;$('pw').value='';$('pm').textContent=''};
+async function unlock(){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value));
+ if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')!=='3cb8ea7242034c572fd546534e43ab34d8356221490ed8df0f065460dc716435'){$('pm').textContent='密碼不正確';return}
+ edit=own;lockUI();render()}
+$('lb').onclick=()=>{if(edit){edit=false;armed='';lockUI();render()}else{$('pwbox').hidden=false;$('pw').focus()}};
+$('ok').onclick=unlock;$('pw').onkeydown=e=>{if(e.key=='Enter')unlock()};
+render();
+(async()=>{if(!window.claude)return say('目前只存在這台裝置的瀏覽器');
+ const user=await window.claude.use('user');own=(await user?.isOwner())??false;$('lock').hidden=!own;
+ db=await window.claude.use('db');
+ if(!db){if(own)local();say('無法連到雲端資料'+(own?'，修改只存在這台裝置':'，顯示的是初始資料'));return render()}
+ for(const col in cloud)db.collection(col).onSnapshot(q=>{cloud[col]={};q.docs.forEach(d=>cloud[col][d.id]=d.data());sync()},()=>say('讀取雲端資料失敗'));
+ db.doc('baseline/current').onSnapshot(s=>{base=s.exists?copy(s.data()):null;if(!busy&&!document.activeElement?.dataset?.k)render()});
+ render()})();
+</script></body></html>
