@@ -48,7 +48,7 @@ function render(){
   <div class="sc"><table><tr><th>層級<th>角色<th>產品<th>數量<th>單位成本<th>小計<th></tr>${s.items.map((it,n)=>{const c=P[it.p]?.cost,b=`i|${id}|${n}|`;
   return`<tr><td>${sel(b+'level',it.level,['硬體','播放','軟體','服務','配件'].map(x=>[x,x]))}<td>${sel(b+'role',it.role,['主選','備選','加值'].map(x=>[x,x]))}<td>${sel(b+'p',it.p,prods.map(([i,p])=>[i,p.brand+' '+p.model]))}<td>${inp(b+'qty',it.qty,'num','number')}<td class="${c==null?'miss':''}">${c==null?'未填':fmt(c)}<td>${it.role=='主選'&&c!=null?fmt(c*it.qty):'—'}<td><button data-a="deli|${id}|${n}">移除</button>`}).join('')}</table></div>
   <p><button data-a="addi|${id}">新增品項</button></p></div></details>`}).join('')+'<button data-a="adds">新增方案</button>'}
- document.querySelectorAll('input,select,#view button,#nav [data-a=keep],#nav [data-a=back],#nav [data-a=reset]').forEach(el=>{el.disabled=!edit||busy;if(!edit&&el.closest('#view')&&el.tagName=='BUTTON')el.hidden=true});
+ document.querySelectorAll('#nav input,#view input,#view select,#view button,#nav [data-a=keep],#nav [data-a=back],#nav [data-a=reset]').forEach(el=>{el.disabled=!edit||busy;if(!edit&&el.closest('#view')&&el.tagName=='BUTTON')el.hidden=true});
  if(k)document.querySelector(`[data-k="${k}"]`)?.focus();
 }
 document.addEventListener('toggle',e=>{if(e.target.dataset.id)open[e.target.dataset.id]=e.target.open},true);
